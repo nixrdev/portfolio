@@ -26,77 +26,56 @@ const Hero = ({ profileLinks }) => {
 
   return (
     <div className="w-full space-y-7">
-      <header className="flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
-        <div className="flex flex-col items-start gap-6 sm:flex-row sm:items-center">
-          <div className="relative">
-            <div
-              className="absolute inset-0 translate-x-2 translate-y-2 rounded-2xl bg-paper/85"
-              aria-hidden="true"
-            />
-            <img
-              src={myphoto}
-              alt="Nishant Raj"
-              width={240}
-              height={240}
-              fetchPriority="high"
-              loading="eager"
-              decoding="async"
-              className="relative h-32 w-32 shrink-0 rounded-2xl border-2 border-paper object-cover sm:h-36 sm:w-36"
-            />
-          </div>
-          <div>
-            <h1 className="font-signature text-5xl font-normal italic leading-[0.95] tracking-[-0.03em] sm:text-6xl md:text-7xl">
-              <span className="hero-gradient">hey</span>{" "}
-              <motion.span
-                aria-hidden="true"
-                initial={{ rotate: 0 }}
-                animate={{ rotate: [0, 18, -10, 18, -6, 12, 0] }}
-                transition={{ duration: 1.3, ease: "easeInOut", delay: 0.5 }}
-                style={{ display: "inline-block", transformOrigin: "70% 70%" }}
-                className="hero-gradient inline-block text-[0.62em] leading-none align-middle"
-              >
-                👋🏻
-              </motion.span>{" "}
-              <span className="hero-gradient">
-                i&apos;m nishant raj
-              </span>
-            </h1>
-            <p className="mt-3 text-sm font-bold lowercase text-paper/70">
-              product engineer · open-source contributor
-            </p>
-            <p className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm font-black lowercase">
-              {profileLinks?.map((item) => {
-                const Icon = ICONS[item.label];
-                const color = ICON_COLORS[item.label] || "currentColor";
-                const isX = item.label === "x.com" || item.label === "X";
-                return (
-                  <span key={item.label} className="inline-flex shrink-0 items-center gap-1.5">
-                    <motion.a
-                      href={item.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      whileHover={{ scale: 1.12, y: -2 }}
-                      whileTap={{ scale: 0.94 }}
-                      transition={{ type: "spring", stiffness: 520, damping: 14 }}
-                      className="inline-flex items-center gap-1.5 underline decoration-1 underline-offset-4 will-change-transform"
-                    >
-                      {Icon && <Icon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" style={{ color }} />}
-                      {item.label}
-                    </motion.a>
-                    {isX && (
-                      <span aria-hidden="true" className="pointer-events-none inline-flex select-none items-center gap-1 text-[var(--hero-gradient-via)]">
-                        <svg className="h-5 w-8 shrink-0" viewBox="0 0 38 26" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
-                          <path d="M35 5C27 19 14 21 3 10M3 10l10 1M3 10l2 9" />
-                        </svg>
-                        <span className="-rotate-6 whitespace-nowrap font-note text-xl font-normal leading-none">find me here</span>
-                      </span>
-                    )}
-                  </span>
-                );
-              })}
-            </p>
-          </div>
+      <header className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-4 gap-y-4 sm:gap-x-6 sm:gap-y-3">
+        <img
+          src={myphoto}
+          alt="Nishant Raj"
+          width={240}
+          height={240}
+          fetchPriority="high"
+          loading="eager"
+          decoding="async"
+          className="h-24 w-24 rounded-2xl border border-line/60 object-cover sm:row-span-2 sm:h-32 sm:w-32"
+        />
+        <div className="min-w-0 sm:self-end">
+          <h1 className="hero-gradient font-note text-[clamp(2.15rem,10vw,3rem)] font-bold leading-none tracking-[-0.025em] sm:text-7xl md:text-[5.25rem]">
+            Nishant Raj
+          </h1>
+          <p className="mt-2 text-sm font-semibold text-paper/70">
+            Product engineer · Open-source contributor
+          </p>
         </div>
+        <p className="col-span-2 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm font-bold lowercase sm:col-span-1 sm:col-start-2 sm:self-start">
+          {profileLinks?.map((item) => {
+            const Icon = ICONS[item.label];
+            const color = ICON_COLORS[item.label] || "currentColor";
+            const isX = item.label === "x.com" || item.label === "X";
+            return (
+              <span key={item.label} className="inline-flex shrink-0 items-center gap-1.5">
+                <motion.a
+                  href={item.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  whileHover={{ scale: 1.12, y: -2 }}
+                  whileTap={{ scale: 0.94 }}
+                  transition={{ type: "spring", stiffness: 520, damping: 14 }}
+                  className="inline-flex items-center gap-1.5 underline decoration-1 underline-offset-4 will-change-transform"
+                >
+                  {Icon && <Icon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" style={{ color }} />}
+                  {item.label}
+                </motion.a>
+                {isX && (
+                  <span aria-hidden="true" className="pointer-events-none inline-flex select-none items-center gap-1 text-[var(--hero-gradient-via)]">
+                    <svg className="h-7 w-10 shrink-0" viewBox="0 0 38 26" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M35 5C27 19 14 21 3 10M3 10l10 1M3 10l2 9" />
+                    </svg>
+                    <span className="-rotate-6 whitespace-nowrap font-note text-3xl font-normal leading-none">find me here</span>
+                  </span>
+                )}
+              </span>
+            );
+          })}
+        </p>
       </header>
 
       <div className="space-y-4">
