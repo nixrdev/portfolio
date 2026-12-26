@@ -115,7 +115,7 @@ const Hero = ({ profileLinks }) => {
         </p>
         <p className="flex items-center gap-1.5 text-xs font-bold tracking-wide">
           <MapPin className="h-3.5 w-3.5 shrink-0 text-red-500" aria-hidden="true" />
-          Based in 🇮🇳 India · Available for remote work
+          Based in 🇮🇳 India
         </p>
       </div>
 

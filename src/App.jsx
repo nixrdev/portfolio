@@ -1,7 +1,7 @@
 import { useEffect, useState, lazy, Suspense } from "react";
 import { Moon, Sun } from "lucide-react";
 import Hero from "./components/Hero";
-import CursorEyes from "./components/CursorEyes";
+import Mascot from "./components/Mascot";
 const GitHubContributions = lazy(() => import("./components/GitHubContributions"));
 const Experience = lazy(() => import("./components/Experience"));
 const Project = lazy(() => import("./components/Project"));
@@ -34,69 +34,6 @@ function App() {
     return () => clearTimeout(t);
   }, []);
 
-  // Pulse favicon follows the current ink and paper colors.
-  useEffect(() => {
-    const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-    let raf;
-    let link = document.querySelector('link[rel="icon"][type="image/svg+xml"]');
-    if (!link) link = document.querySelector('link[rel="icon"]');
-    if (!link) return;
-    const canvas = document.createElement("canvas");
-    canvas.width = 32;
-    canvas.height = 32;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
-    const draw = (t) => {
-      const isLight = document.documentElement.dataset.theme === "light";
-      const background = isLight ? "#f8f5ed" : "#0a0a0a";
-      const foreground = isLight ? "#0a0a0a" : "#f3f5f7";
-      const pulse = (Math.sin(t / 1000) + 1) / 2; // 0..1 over 2s
-      const r = 2.2 + pulse * 2.0;
-      const op = 1 - pulse * 0.3;
-      const ringR = 3.2 + pulse * 3.3;
-      const ringOp = 0.18 * (1 - pulse);
-      ctx.clearRect(0, 0, 32, 32);
-      ctx.fillStyle = background;
-      ctx.beginPath();
-      if (ctx.roundRect) ctx.roundRect(0, 0, 32, 32, 7);
-      else ctx.rect(0, 0, 32, 32);
-      ctx.fill();
-      ctx.strokeStyle = isLight ? "rgba(10,10,10,0.30)" : "rgba(243,245,247,0.30)";
-      ctx.lineWidth = 1.5;
-      ctx.stroke();
-      ctx.globalAlpha = op;
-      ctx.fillStyle = foreground;
-      ctx.beginPath();
-      ctx.arc(16, 16, r, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.globalAlpha = ringOp;
-      ctx.strokeStyle = foreground;
-      ctx.lineWidth = 1;
-      ctx.beginPath();
-      ctx.arc(16, 16, ringR, 0, Math.PI * 2);
-      ctx.stroke();
-      ctx.globalAlpha = 1;
-      link.href = canvas.toDataURL("image/png");
-    };
-    if (reducedMotion) {
-      draw(0);
-      return;
-    }
-    let last = 0;
-    const loop = (now) => {
-      if (document.hidden) {
-        raf = requestAnimationFrame(loop);
-        return;
-      }
-      if (now - last > 45) {
-        last = now;
-        draw(now);
-      }
-      raf = requestAnimationFrame(loop);
-    };
-    raf = requestAnimationFrame(loop);
-    return () => cancelAnimationFrame(raf);
-  }, [theme]);
   return (
     <>
       <a
@@ -112,11 +49,9 @@ function App() {
       >
         <nav
           aria-label="Portfolio sections"
-          className="portfolio-section sticky top-0 z-50 mb-6 flex flex-wrap justify-center gap-x-6 gap-y-2 bg-ink px-2 py-5 text-sm font-black lowercase sm:mb-8 sm:gap-x-8 sm:text-[15px]"
+          className="portfolio-section sticky top-0 z-50 mb-6 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 bg-ink px-2 py-5 text-sm font-black lowercase sm:mb-8 sm:gap-x-8 sm:text-[15px]"
         >
-          <span className="nav-eyes">
-            <CursorEyes />
-          </span>
+          <Mascot />
           <a className="px-1 py-1 underline decoration-1 underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-paper" href="#hero">
             intro
           </a>
