@@ -1,10 +1,12 @@
 @import url("https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&display=swap");
 @import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@100..800&display=swap");
 @import url("https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Caveat:wght@500&display=swap&text=find%20me%20here");
 @import "tailwindcss";
 
 @theme {
   --font-signature: "Instrument Serif", serif;
+  --font-note: "Caveat", "Instrument Serif", cursive;
   --color-ink: #0a0a0a;
   --color-paper: oklch(97% 0.012 78);
   --color-line: oklch(82% 0.015 78);
@@ -152,7 +154,6 @@ a {
 }
 
 #contributions,
-#skills,
 #experience,
 #projects {
   content-visibility: auto;

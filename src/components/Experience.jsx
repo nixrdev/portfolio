@@ -41,14 +41,6 @@ function Experience() {
                   )}
                 </div>
 
-                <ul className="mt-5 flex flex-wrap gap-x-4 gap-y-1.5" aria-label={`Technologies used at ${exp.company}`}>
-                  {exp.technologies.map((technology) => (
-                    <li key={technology} className="inline-flex items-center gap-2 text-xs font-semibold opacity-60">
-                      <span className="h-1 w-1 shrink-0 rounded-full bg-paper" aria-hidden="true" />
-                      {technology}
-                    </li>
-                  ))}
-                </ul>
               </article>
             </li>
           );

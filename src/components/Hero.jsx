@@ -62,26 +62,36 @@ const Hero = ({ profileLinks }) => {
               </span>
             </h1>
             <p className="mt-3 text-sm font-bold lowercase text-paper/70">
-              software engineer · open source developer · AI · backend · UI · linux · hackathons · deployment
+              product engineer · open-source contributor
             </p>
-            <p className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-sm font-black lowercase">
+            <p className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm font-black lowercase">
               {profileLinks?.map((item) => {
                 const Icon = ICONS[item.label];
                 const color = ICON_COLORS[item.label] || "currentColor";
+                const isX = item.label === "x.com" || item.label === "X";
                 return (
-                  <motion.a
-                    key={item.label}
-                    href={item.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    whileHover={{ scale: 1.12, y: -2 }}
-                    whileTap={{ scale: 0.94 }}
-                    transition={{ type: "spring", stiffness: 520, damping: 14 }}
-                    className="inline-flex items-center gap-1.5 underline decoration-1 underline-offset-4 will-change-transform"
-                  >
-                    {Icon && <Icon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" style={{ color }} />}
-                    {item.label}
-                  </motion.a>
+                  <span key={item.label} className="inline-flex shrink-0 items-center gap-1.5">
+                    <motion.a
+                      href={item.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      whileHover={{ scale: 1.12, y: -2 }}
+                      whileTap={{ scale: 0.94 }}
+                      transition={{ type: "spring", stiffness: 520, damping: 14 }}
+                      className="inline-flex items-center gap-1.5 underline decoration-1 underline-offset-4 will-change-transform"
+                    >
+                      {Icon && <Icon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" style={{ color }} />}
+                      {item.label}
+                    </motion.a>
+                    {isX && (
+                      <span aria-hidden="true" className="pointer-events-none inline-flex select-none items-center gap-1 text-[var(--hero-gradient-via)]">
+                        <svg className="h-5 w-8 shrink-0" viewBox="0 0 38 26" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+                          <path d="M35 5C27 19 14 21 3 10M3 10l10 1M3 10l2 9" />
+                        </svg>
+                        <span className="-rotate-6 whitespace-nowrap font-note text-xl font-normal leading-none">find me here</span>
+                      </span>
+                    )}
+                  </span>
                 );
               })}
             </p>
@@ -91,38 +101,26 @@ const Hero = ({ profileLinks }) => {
 
       <div className="space-y-4">
         <p>
-          i like building stuff that actually ships. AI, backend, UI, whatever
-          solves it really. right now at Figmenta hacking on{" "}
-          <a href="#projects" className="underline decoration-1 underline-offset-4">
-            Cadence
-          </a>
-          , their content automation platform. media pipelines, scheduling,
-          FFmpeg, MCP stuff, kinda the whole messy middle. also built a
-          little support bot that knows when to reply and when to just hand
-          off to a human.
+          I work as a product engineer at a startup and take on independent
+          projects for companies, with a focus on{" "}
+          <strong className="font-semibold">AI automation and software development.</strong>
         </p>
         <p>
-          linux guy, open source, terminal brain. currently obsessed with
-          making agents less flaky. observability, evals, that sort of thing.
-          no favourite stack. cli, hackathons, weird side projects. curiosity
-          kinda drives everything.
+          I believe in bringing ideas to life with care, using whatever technology
+          best serves the product.
+        </p>
+        <p>
+          I love using and contributing to open-source projects. I also build
+          personal projects and read widely about technology.
         </p>
         <p className="flex items-center gap-1.5 text-xs font-bold tracking-wide">
           <MapPin className="h-3.5 w-3.5 shrink-0 text-red-500" aria-hidden="true" />
-          Based in 🇮🇳 India, available for remote
-        </p>
-        <p className="text-xs font-semibold opacity-80">
-          coding setup: Cursor sometimes, but I mostly swap between that and
-          opencode + VS Code (with Codex). Terminal: WezTerm. Distro: Ubuntu.
+          Based in 🇮🇳 India · Available for remote work
         </p>
       </div>
 
       <div id="contact" className="scroll-mt-16 space-y-2">
-        <p>
-          Building something? I help turn ideas into full systems with AI
-          integrations, backends, apps, and deployments. If you need a partner
-          who ships end to end, let&apos;s talk.
-        </p>
+        <p>Have a project in mind? Let&apos;s talk.</p>
         <div className="relative inline-flex items-center gap-2">
           <motion.a
             href="https://mail.google.com/mail/?view=cm&fs=1&to=nraj02415@gmail.com"

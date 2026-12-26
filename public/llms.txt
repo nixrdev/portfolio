@@ -1,8 +1,10 @@
 # Nishant Raj
 
-> Full Stack and Backend Engineer, open-source contributor, and independent thinker who builds practical products with AI.
+> Startup product engineer and open-source contributor.
 
-Nishant Raj (nixrdev) designs and ships end-to-end systems: AI integrations, backend services, full-stack apps, and cloud deployments. He has worked with startups, freelanced, contributes to open source, and uses Linux daily.
+Nishant Raj (nixrdev) takes on independent projects for companies, with a focus on AI automation and software development. He enjoys using and contributing to open-source projects, builds personal projects, and reads widely about technology.
+
+He believes in bringing ideas to life with care, using whatever technology best serves the product.
 
 ## Contact
 

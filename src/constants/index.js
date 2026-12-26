@@ -4,20 +4,12 @@ export const EXPERIENCES = [
     "role": "Product Engineer",
     "company": "Figmenta",
     "location": "Milan, Italy (Remote)",
-    "description": "Architected a LangGraph agentic chatbot with 20+ tools, CQRS, HITL workflows, prompt caching, and model routing, reducing LLM inference costs by 40% while maintaining 95%+ task completion.",
+    "description": "Built Cadence, a content automation platform, from idea to paying clients. Shaped product decisions and delivered features end to end.",
     "highlights": [
-      "Launched a RAG customer support assistant over LLM APIs with Discord escalation and contextual CTAs, cutting manual support resolution time by 60%.",
-      "Built production REST APIs across FastAPI, Node.js, and PostgreSQL microservices for Digital Beauty (digitalbeauty.io), serving 90+ fashion brands with structured logging and monitoring.",
+      "Built and optimized a resilient media processing worker, bringing image and short-form video readiness to under 20 seconds.",
+      "Shipped platform integrations for Instagram, YouTube, TikTok, and Google Calendar.",
+      "Earlier work included AI agents with 40% lower inference costs, support automation with 60% less manual resolution time, and production APIs serving 90+ fashion brands.",
       "Promoted from SDE Intern to Product Engineer in 6 months (Aug 2026)."
-    ],
-    "technologies": [
-      "LangGraph",
-      "RAG",
-      "CQRS",
-      "HITL",
-      "FastAPI",
-      "Node.js",
-      "PostgreSQL"
     ]
   },
   {
@@ -26,9 +18,8 @@ export const EXPERIENCES = [
     "company": "AOSSIE",
     "location": "Canberra, Australian Capital Territory (Remote)",
     "description": "Contributing to open-source projects under AOSSIE during Spring of Code 2026.",
-    "technologies": [
-      "JavaScript",
-      "TypeScript",
+    "highlights": [
+      "Won gold for contributions, earning a $1,500 bounty."
     ]
   },
   {
@@ -37,15 +28,6 @@ export const EXPERIENCES = [
     company: "Bitwrap Technologies",
     location: "Ambala Haryana, India",
     description: `Developing and integrating end-to-end features for business use cases, driving both frontend and backend development and Ensuring system performance and security through adherence to best practices and robust architectural design.`,
-    technologies: [
-      "JavaScript",
-      "Node.js",
-      "Express.js",
-      "React.js",
-      "MongoDB",
-      "tailwind CSS",
-      "PostgreSQL",
-    ],
   },
   ];
 

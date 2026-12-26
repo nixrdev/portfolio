@@ -7,7 +7,7 @@ Welcome to the codebase for my personal site. This project showcases my portfoli
 - **Responsive Design**: Optimized for various screen sizes.
 - **Modern Technologies**: Built with React, Tailwind CSS, and Framer Motion.
 - **Interactive UI**: Smooth animations and transitions.
-- **Content Sections**: Includes sections for Introduction, Technologies, Experience, and Projects.
+- **Content Sections**: Includes sections for Introduction, Contributions, Experience, and Projects.
 - **Contact Form**: Backend integration for sending emails.
 
 ## Installation

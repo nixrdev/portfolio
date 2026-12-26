@@ -3,7 +3,6 @@ import { Moon, Sun } from "lucide-react";
 import Hero from "./components/Hero";
 import CursorEyes from "./components/CursorEyes";
 const GitHubContributions = lazy(() => import("./components/GitHubContributions"));
-const Skills = lazy(() => import("./components/Skills"));
 const Experience = lazy(() => import("./components/Experience"));
 const Project = lazy(() => import("./components/Project"));
 
@@ -124,9 +123,6 @@ function App() {
           <a className="px-1 py-1 underline decoration-1 underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-paper" href="#contributions">
             contributions
           </a>
-          <a className="px-1 py-1 underline decoration-1 underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-paper" href="#skills">
-            skills
-          </a>
           <a className="px-1 py-1 underline decoration-1 underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-paper" href="#experience">
             experience
           </a>
@@ -166,14 +162,14 @@ function App() {
                 description: "Code, open source, and experiments",
               },
               {
-                label: "x.com",
-                href: "https://x.com/sfunish",
-                description: "Thoughts on engineering and current work",
-              },
-              {
                 label: "Peerlist",
                 href: "https://peerlist.io/nishantraj",
                 description: "Developer profile and featured projects",
+              },
+              {
+                label: "x.com",
+                href: "https://x.com/sfunish",
+                description: "Thoughts on engineering and current work",
               },
             ]}
           />
@@ -182,9 +178,6 @@ function App() {
         <Suspense fallback={<div className="portfolio-section h-32 animate-pulse rounded-xl bg-paper/5" aria-hidden="true" />}>
           <section id="contributions" className="portfolio-section border-b border-line/40 pb-8">
             <GitHubContributions />
-          </section>
-          <section id="skills" className="portfolio-section border-b border-line/40 pb-8">
-            <Skills />
           </section>
           <section id="experience" className="portfolio-section border-b border-line/40 pb-8">
             <Experience />
