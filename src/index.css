@@ -1,6 +1,6 @@
 @import url("https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&display=swap");
 @import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@100..800&display=swap");
-@import url("https://fonts.googleapis.com/css2?family=Caveat:wght@500&display=swap&text=find%20me%20here%20he%27s%20Tony%20he%27ll%20chase%20you%20Have%20a%20project%20in%20mind%3F%20Let%27s%20talk.");
+@import url("https://fonts.googleapis.com/css2?family=Caveat:wght@500&display=swap&text=find%20me%20here%20he%27s%20Tony%20Have%20a%20project%20in%20mind%3F%20Let%27s%20talk.");
 @import url("https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap");
 @import "tailwindcss";
 
@@ -97,9 +97,9 @@ a {
   position: relative;
   z-index: 1;
   display: inline-flex;
-  width: 1.17em;
-  height: 0.75em;
-  gap: 0.17em;
+  width: max-content;
+  height: 0.49em;
+  gap: 0.31em;
   margin-inline: 0.12em;
   vertical-align: 0.02em;
 }
@@ -129,7 +129,7 @@ a {
 
 .mascot-home {
   --mascot-width: 3.85rem;
-  --mascot-height: 3.05rem;
+  --mascot-height: 3.38rem;
   display: inline-flex;
   width: var(--mascot-width);
   height: var(--mascot-height);
@@ -137,10 +137,10 @@ a {
 }
 
 .portfolio-mascot {
-  --mascot-fur: #eed9bd;
-  --mascot-ear: #bf8c6a;
-  --mascot-muzzle: #fff1dc;
-  --mascot-outline: #392b25;
+  --mascot-fur: #edbc84;
+  --mascot-ear: #ad6948;
+  --mascot-muzzle: #fff0d5;
+  --mascot-outline: #47332c;
   position: relative;
   display: inline-block;
   width: var(--mascot-width);
@@ -165,7 +165,7 @@ a {
   inset: 0;
   transform-origin: 50% 100%;
   transform: scale(var(--pose-width, 1), var(--pose-height, 1));
-  transition: transform 55ms ease-out;
+  transition: transform 85ms ease-out;
 }
 
 .mascot-roaming[data-hop-pose="crouch"] {
@@ -205,21 +205,22 @@ a {
 
 .mascot-ear {
   position: absolute;
-  top: 0.44rem;
-  width: 1.1rem;
-  height: 1.95rem;
+  top: 0.37rem;
+  width: 1.02rem;
+  height: 1.87rem;
   border: 1.5px solid var(--mascot-outline);
-  border-radius: 50% 48% 65% 65%;
+  border-radius: 62% 50% 66% 40%;
   background: var(--mascot-ear);
+  box-shadow: inset -2px -3px 0 #93563c;
   transition: transform 180ms ease;
 }
 
 .mascot-ear::after {
   content: "";
   position: absolute;
-  inset: 0.25rem 0.18rem 0.2rem;
+  inset: 0.26rem 0.24rem 0.45rem 0.18rem;
   border-radius: inherit;
-  background: #a97155;
+  border-left: 1.5px solid #d39469;
 }
 
 .mascot-ear-left {
@@ -228,30 +229,31 @@ a {
 }
 
 .mascot-ear-right {
+  border-radius: 50% 62% 40% 66%;
   right: 0.14rem;
   transform: rotate(-23deg);
 }
 
 .mascot-head {
   position: absolute;
-  inset: 0.12rem 0.48rem 0.38rem;
+  inset: 0.12rem 0.55rem 0.9rem;
   display: flex;
   align-items: flex-start;
   justify-content: center;
-  padding-top: 0.35rem;
+  padding-top: 0.66rem;
   border: 1.5px solid var(--mascot-outline);
-  border-radius: 47% 47% 44% 44%;
-  background: var(--mascot-fur);
-  box-shadow: inset 0 -3px 0 #d5b995;
+  border-radius: 48% 52% 43% 42%;
+  background: radial-gradient(ellipse 14% 58% at 51% 18%, #ffe4bd 75%, transparent 82%), var(--mascot-fur);
+  box-shadow: inset 0 -2px 0 #dba573;
 }
 
 .mascot-head::before {
   content: "";
   position: absolute;
-  top: 0.15rem;
+  top: 0.32rem;
   left: 0.12rem;
-  width: 1.3rem;
-  height: 1.5rem;
+  width: 1.02rem;
+  height: 1.36rem;
   border-radius: 55% 42% 48% 50%;
   background: var(--mascot-ear);
   transform: rotate(12deg);
@@ -262,10 +264,10 @@ a {
   z-index: 2;
   bottom: -0.12rem;
   left: 50%;
-  width: 1.4rem;
-  height: 0.9rem;
+  width: 1.55rem;
+  height: 0.92rem;
   border: 1px solid #c8a98a;
-  border-radius: 48%;
+  border-radius: 48% 50% 44% 45%;
   background: var(--mascot-muzzle);
   transform: translateX(-50%);
 }
@@ -274,8 +276,8 @@ a {
   position: absolute;
   top: 0.12rem;
   left: 50%;
-  width: 0.5rem;
-  height: 0.31rem;
+  width: 0.65rem;
+  height: 0.39rem;
   border-radius: 45% 45% 70% 70%;
   background: var(--mascot-outline);
   transform: translateX(-50%);
@@ -307,28 +309,61 @@ a {
   left: 0.66rem;
 }
 
+.mascot-body::before {
+  content: "";
+  position: absolute;
+  inset: auto 0.97rem 0.09rem;
+  height: 1.3rem;
+  border: 1px solid var(--mascot-outline);
+  border-radius: 48%;
+  background: var(--mascot-fur);
+}
+
 .mascot-paw-right {
   right: 0.66rem;
 }
 
+.mascot-collar {
+  position: absolute;
+  inset: auto 0.95rem 0.7rem;
+  height: 0.42rem;
+  border: 1px solid var(--mascot-outline);
+  border-radius: 35% 35% 48% 48%;
+  background: #a34940;
+}
+
+.mascot-collar::after {
+  content: "";
+  position: absolute;
+  top: 65%;
+  left: 50%;
+  width: 0.46rem;
+  height: 0.5rem;
+  transform: translateX(-50%);
+  border: 1px solid var(--mascot-outline);
+  border-radius: 50%;
+  background: #edc16c;
+  box-shadow: inset 1px 1px 0 #ffe5a4;
+}
+
 .mascot-roaming .mascot-ear-left {
   transform: rotate(var(--pose-ear-angle, 23deg));
-  transition: transform 75ms ease-out;
+  transition: transform 100ms ease-out;
 }
 
 .mascot-roaming .mascot-ear-right {
   transform: rotate(calc(-1 * var(--pose-ear-angle, 23deg)));
-  transition: transform 75ms ease-out;
+  transition: transform 100ms ease-out;
 }
 
 .mascot-roaming .mascot-paw-left {
   transform: translate(var(--pose-paw-x, 0px), var(--pose-paw-y, 0px)) rotate(var(--pose-paw-angle, 0deg));
-  transition: transform 55ms ease-out;
+  transition: transform 85ms ease-out;
 }
 
 .mascot-roaming .mascot-paw-right {
   transform: translate(calc(-1 * var(--pose-paw-x, 0px)), var(--pose-paw-y, 0px)) rotate(calc(-1 * var(--pose-paw-angle, 0deg)));
-  transition: transform 55ms ease-out;
+  transition: transform 85ms ease-out;
 }
 
 .portfolio-mascot:hover .mascot-ear-left {
@@ -341,8 +376,8 @@ a {
 
 .cursor-eye {
   display: grid;
-  width: 0.5em;
-  height: 0.75em;
+  width: 0.42em;
+  height: 0.49em;
   place-items: center;
   border-radius: 40px;
   border: 1px solid var(--mascot-outline);
@@ -352,8 +387,8 @@ a {
 
 .cursor-eye-pupil {
   position: relative;
-  width: 0.275em;
-  height: 0.375em;
+  width: 0.26em;
+  height: 0.3em;
   border-radius: 50%;
   background: var(--mascot-outline);
   transform: translate3d(0, 0, 0);
@@ -363,8 +398,8 @@ a {
 
 .cursor-eye-pupil::after {
   position: absolute;
-  bottom: 0.06em;
-  left: 50%;
+  top: 0.045em;
+  left: 40%;
   width: 0.063em;
   height: 0.063em;
   border-radius: 50%;

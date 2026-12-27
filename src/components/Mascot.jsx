@@ -4,9 +4,10 @@ import CursorEyes from "./CursorEyes";
 const IDLE_DELAY = 2000;
 const CURSOR_GAP = 24;
 const VIEWPORT_PADDING = 9;
-const MAX_HOP_DISTANCE = 240;
-const FLIGHT_START = 0.18;
-const FLIGHT_END = 0.82;
+const MAX_HOP_DISTANCE = 180;
+const CURSOR_TOLERANCE = 12;
+const FLIGHT_START = 0.14;
+const FLIGHT_END = 0.78;
 
 function lookAtCursor(eyes, pointer) {
   eyes.forEach((eye) => {
@@ -61,13 +62,14 @@ export default function Mascot() {
     let position = null;
     let hop = null;
     let animationFrame = null;
-    let lastMove = 0;
+    let settledAt = null;
 
     const dock = () => {
       if (animationFrame !== null) cancelAnimationFrame(animationFrame);
       animationFrame = null;
       position = null;
       hop = null;
+      settledAt = null;
       mascot.classList.remove("mascot-roaming");
       delete mascot.dataset.hopPose;
       mascot.style.removeProperty("transform");
@@ -81,26 +83,28 @@ export default function Mascot() {
 
     const animate = (now) => {
       if (!hop) {
-        const chasing = pointer && now - lastMove < IDLE_DELAY;
+        if (settledAt !== null && now - settledAt >= IDLE_DELAY) pointer = null;
         const homeBounds = home.getBoundingClientRect();
-        const target = chasing
+        const target = pointer
           ? cursorDestination(pointer, homeBounds.width, homeBounds.height)
           : { x: homeBounds.left, y: homeBounds.top };
         const deltaX = target.x - position.x;
         const deltaY = target.y - position.y;
         const distance = Math.hypot(deltaX, deltaY);
 
-        if (distance < 2) {
-          if (!chasing) {
+        if (distance < (pointer ? CURSOR_TOLERANCE : 2)) {
+          if (!pointer) {
             dock();
             return;
           }
+          settledAt ??= now;
           delete mascot.dataset.hopPose;
           lookAtCursor(eyes, pointer);
           animationFrame = requestAnimationFrame(animate);
           return;
         }
 
+        settledAt = null;
         const step = Math.min(distance, MAX_HOP_DISTANCE);
         hop = {
           from: { ...position },
@@ -109,9 +113,9 @@ export default function Mascot() {
             y: position.y + deltaY * step / distance,
           },
           startedAt: now,
-          duration: 220 + 100 * step / MAX_HOP_DISTANCE,
-          height: Math.min(20, Math.max(5, step / 12)),
-          lean: 8 * deltaX / distance,
+          duration: 360 + 200 * step / MAX_HOP_DISTANCE,
+          height: Math.min(16, Math.max(4, step / 12)),
+          lean: 5 * deltaX / distance,
         };
       }
 
@@ -125,6 +129,7 @@ export default function Mascot() {
       let pose = "airborne";
       if (progress < FLIGHT_START) pose = "crouch";
       else if (flight < 0.25) pose = "takeoff";
+      else if (progress >= 0.9) pose = "rest";
       else if (progress >= FLIGHT_END) pose = "landing";
 
       if (mascot.dataset.hopPose !== pose) mascot.dataset.hopPose = pose;
@@ -137,7 +142,7 @@ export default function Mascot() {
     const handlePointerMove = (event) => {
       if (event.pointerType !== "mouse" || reducedMotion.matches || document.hidden) return;
       pointer = { x: event.clientX, y: event.clientY };
-      lastMove = performance.now();
+      settledAt = null;
 
       if (!position) {
         const bounds = home.getBoundingClientRect();
@@ -180,6 +185,7 @@ export default function Mascot() {
       <span ref={homeRef} className="mascot-home" aria-hidden="true">
         <span ref={mascotRef} className="portfolio-mascot">
           <span className="mascot-body">
+            <span className="mascot-collar" />
             <span className="mascot-ear mascot-ear-left" />
             <span className="mascot-ear mascot-ear-right" />
             <span className="mascot-head">
@@ -193,14 +199,11 @@ export default function Mascot() {
           </span>
         </span>
       </span>
-      <span aria-hidden="true" className="mascot-note pointer-events-none select-none items-center gap-1 whitespace-nowrap font-note text-2xl font-normal leading-none normal-case text-[var(--hero-gradient-via)]">
+      <span aria-hidden="true" className="mascot-note pointer-events-none select-none items-center gap-1 whitespace-nowrap font-note text-3xl font-normal leading-none normal-case text-[var(--hero-gradient-via)] sm:text-4xl">
         <svg className="h-6 w-8 shrink-0" viewBox="0 0 38 26" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
           <path d="M35 5C27 19 14 21 3 10M3 10l10 1M3 10l2 9" />
         </svg>
-        <span className="-rotate-6 flex flex-col gap-0.5">
-          <span>he&apos;s Tony</span>
-          <span>he&apos;ll chase you</span>
-        </span>
+        <span className="-rotate-6">he&apos;s Tony</span>
       </span>
     </span>
   );

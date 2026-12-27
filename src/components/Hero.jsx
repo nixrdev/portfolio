@@ -25,16 +25,18 @@ const Hero = ({ profileLinks }) => {
   return (
     <div className="w-full space-y-6">
       <header className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-4 gap-y-4 sm:gap-x-6">
-        <img
-          src={myphoto}
-          alt="Nishant Raj"
-          width={240}
-          height={240}
-          fetchPriority="high"
-          loading="eager"
-          decoding="async"
-          className="h-24 w-24 rounded-2xl border border-line/60 object-cover sm:h-36 sm:w-36"
-        />
+        <div className="-rotate-3 rounded-md border border-[#d1bb9f] bg-[#f2e2cb] p-1.5 pb-2.5 shadow-sm sm:p-2 sm:pb-3.5">
+          <img
+            src={myphoto}
+            alt="Nishant Raj"
+            width={240}
+            height={240}
+            fetchPriority="high"
+            loading="eager"
+            decoding="async"
+            className="h-24 w-24 rounded-sm object-cover sm:h-36 sm:w-36"
+          />
+        </div>
         <div className="min-w-0">
           <h1 className="hero-gradient -mb-[0.08em] pb-[0.2em] font-hand text-[clamp(2.15rem,10vw,3rem)] font-normal leading-[1.15] tracking-[-0.025em] sm:text-7xl md:text-[5.25rem]">
             Nishant Raj
@@ -47,7 +49,7 @@ const Hero = ({ profileLinks }) => {
             Based in 🇮🇳 India
           </p>
         </div>
-        <p className="col-span-2 flex flex-wrap items-center gap-x-2 gap-y-2 text-sm font-bold lowercase min-[360px]:gap-x-4">
+        <p className="col-span-2 flex flex-wrap items-center gap-x-2 gap-y-2 text-[1.0625rem] font-bold lowercase min-[360px]:gap-x-4">
           {profileLinks?.map((item) => {
             const Icon = ICONS[item.label];
             const color = ICON_COLORS[item.label] || "currentColor";
@@ -63,7 +65,7 @@ const Hero = ({ profileLinks }) => {
                   transition={{ type: "spring", stiffness: 520, damping: 14 }}
                   className="inline-flex items-center gap-1.5 underline decoration-1 underline-offset-4 will-change-transform"
                 >
-                  {Icon && <Icon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" style={{ color }} />}
+                  {Icon && <Icon className="size-[1.125rem] shrink-0" aria-hidden="true" style={{ color }} />}
                   {item.label}
                 </motion.a>
                 {isX && (
