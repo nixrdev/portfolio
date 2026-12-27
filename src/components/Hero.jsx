@@ -38,7 +38,7 @@ const Hero = ({ profileLinks }) => {
           className="h-24 w-24 rounded-2xl border border-line/60 object-cover sm:row-span-2 sm:h-32 sm:w-32"
         />
         <div className="min-w-0 sm:self-end">
-          <h1 className="hero-gradient font-note text-[clamp(2.15rem,10vw,3rem)] font-bold leading-none tracking-[-0.025em] sm:text-7xl md:text-[5.25rem]">
+          <h1 className="hero-gradient pb-[0.2em] font-hand text-[clamp(2.15rem,10vw,3rem)] font-normal leading-[1.15] tracking-[-0.025em] sm:text-7xl md:text-[5.25rem]">
             Nishant Raj
           </h1>
           <p className="mt-2 text-sm font-semibold text-paper/70">
@@ -98,8 +98,13 @@ const Hero = ({ profileLinks }) => {
         </p>
       </div>
 
-      <div id="contact" className="scroll-mt-16 space-y-2">
-        <p>Have a project in mind? Let&apos;s talk.</p>
+      <div id="contact" className="flex scroll-mt-16 flex-col items-start gap-x-3 gap-y-2 sm:flex-row sm:items-center">
+        <p className="flex min-w-0 items-center gap-1 font-note text-2xl font-medium leading-none text-[var(--hero-gradient-via)] sm:order-last sm:text-3xl">
+          <svg aria-hidden="true" className="h-7 w-10 shrink-0 -rotate-90 sm:rotate-0" viewBox="0 0 38 26" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M35 5C27 19 14 21 3 10M3 10l10 1M3 10l2 9" />
+          </svg>
+          <span className="-rotate-2">Have a project in mind? Let&apos;s talk.</span>
+        </p>
         <div className="relative inline-flex items-center gap-2">
           <motion.a
             href="https://mail.google.com/mail/?view=cm&fs=1&to=nraj02415@gmail.com"

@@ -6,6 +6,8 @@ const GitHubContributions = lazy(() => import("./components/GitHubContributions"
 const Experience = lazy(() => import("./components/Experience"));
 const Project = lazy(() => import("./components/Project"));
 
+const sectionLinkClass = "px-1 py-1 font-hand text-lg font-normal leading-none underline decoration-1 underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-paper sm:text-xl";
+
 function App() {
   const [theme, setTheme] = useState(() =>
     document.documentElement.dataset.theme === "light" ? "light" : "dark"
@@ -49,22 +51,22 @@ function App() {
       >
         <nav
           aria-label="Portfolio sections"
-          className="portfolio-section sticky top-0 z-50 mb-6 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 bg-ink px-2 py-5 text-sm font-black lowercase sm:mb-8 sm:gap-x-8 sm:text-[15px]"
+          className="portfolio-section sticky top-0 z-50 mb-6 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 bg-ink px-2 py-5 lowercase sm:mb-8 sm:gap-x-6"
         >
           <Mascot />
-          <a className="px-1 py-1 underline decoration-1 underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-paper" href="#hero">
+          <a className={sectionLinkClass} href="#hero">
             intro
           </a>
-          <a className="px-1 py-1 underline decoration-1 underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-paper" href="#contributions">
+          <a className={sectionLinkClass} href="#contributions">
             contributions
           </a>
-          <a className="px-1 py-1 underline decoration-1 underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-paper" href="#experience">
+          <a className={sectionLinkClass} href="#experience">
             experience
           </a>
-          <a className="px-1 py-1 underline decoration-1 underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-paper" href="#projects">
+          <a className={sectionLinkClass} href="#projects">
             projects
           </a>
-          <a className="px-1 py-1 underline decoration-1 underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-paper" href="#contact">
+          <a className={sectionLinkClass} href="#contact">
             contact
           </a>
           <button

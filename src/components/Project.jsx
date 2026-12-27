@@ -9,7 +9,7 @@ export default function Project() {
 
   return (
     <section className="w-full" aria-labelledby="projects-heading">
-      <h2 id="projects-heading" className="pb-6 text-xl font-black uppercase leading-none tracking-tight sm:text-2xl">
+      <h2 id="projects-heading" className="pb-6 font-hand text-2xl font-normal leading-none sm:text-3xl">
         Projects
       </h2>
 

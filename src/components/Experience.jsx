@@ -3,7 +3,7 @@ import { EXPERIENCES } from "../constants/index.js";
 function Experience() {
   return (
     <section className="w-full" aria-labelledby="experience-heading">
-      <h2 id="experience-heading" className="pb-6 text-xl font-black uppercase leading-none tracking-tight sm:text-2xl">
+      <h2 id="experience-heading" className="pb-6 font-hand text-2xl font-normal leading-none sm:text-3xl">
         Experience
       </h2>
 

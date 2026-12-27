@@ -6,7 +6,7 @@ export default function GitHubContributions() {
   return (
     <section className="w-full space-y-3" aria-labelledby="contributions-heading">
       <div className="flex items-baseline justify-between gap-4">
-        <h2 id="contributions-heading" className="text-lg font-black uppercase leading-none tracking-tight">
+        <h2 id="contributions-heading" className="font-hand text-2xl font-normal leading-none sm:text-3xl">
           Contributions
         </h2>
         <a
