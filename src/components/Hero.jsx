@@ -23,20 +23,8 @@ const ICON_COLORS = {
 
 const Hero = ({ profileLinks }) => {
   return (
-    <div className="w-full space-y-7">
-      <header className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-5 sm:gap-x-8">
-        <div className="min-w-0">
-          <h1 className="hero-gradient pb-[0.2em] font-hand text-[clamp(2.15rem,10vw,3rem)] font-normal leading-[1.15] tracking-[-0.025em] sm:text-7xl md:text-[5.25rem]">
-            Nishant Raj
-          </h1>
-          <p className="text-sm font-semibold text-paper/70">
-            Product engineer · Open-source contributor
-          </p>
-          <p className="mt-3 flex items-center gap-1.5 text-xs font-bold tracking-wide">
-            <MapPin className="h-3.5 w-3.5 shrink-0 text-red-500" aria-hidden="true" />
-            Based in 🇮🇳 India
-          </p>
-        </div>
+    <div className="w-full space-y-6">
+      <header className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-4 gap-y-4 sm:gap-x-6">
         <img
           src={myphoto}
           alt="Nishant Raj"
@@ -47,6 +35,18 @@ const Hero = ({ profileLinks }) => {
           decoding="async"
           className="h-24 w-24 rounded-2xl border border-line/60 object-cover sm:h-36 sm:w-36"
         />
+        <div className="min-w-0">
+          <h1 className="hero-gradient -mb-[0.08em] pb-[0.2em] font-hand text-[clamp(2.15rem,10vw,3rem)] font-normal leading-[1.15] tracking-[-0.025em] sm:text-7xl md:text-[5.25rem]">
+            Nishant Raj
+          </h1>
+          <p className="text-sm font-semibold text-paper/70">
+            Product engineer · Open-source contributor
+          </p>
+          <p className="mt-2 flex items-center gap-1.5 text-xs font-bold tracking-wide">
+            <MapPin className="h-3.5 w-3.5 shrink-0 text-red-500" aria-hidden="true" />
+            Based in 🇮🇳 India
+          </p>
+        </div>
         <p className="col-span-2 flex flex-wrap items-center gap-x-2 gap-y-2 text-sm font-bold lowercase min-[360px]:gap-x-4">
           {profileLinks?.map((item) => {
             const Icon = ICONS[item.label];
@@ -80,7 +80,7 @@ const Hero = ({ profileLinks }) => {
         </p>
       </header>
 
-      <div className="max-w-[76ch] space-y-4">
+      <div className="max-w-[76ch] space-y-3">
         <p>
           I work as a product engineer at a startup and take on independent
           projects for companies, with a focus on{" "}
