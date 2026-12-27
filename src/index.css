@@ -47,7 +47,7 @@ html[data-theme="light"] {
 }
 
 html {
-  scroll-padding-top: 2rem;
+  scroll-padding-top: var(--portfolio-nav-height, 0px);
 }
 
 body {
@@ -86,7 +86,7 @@ a {
   width: 100%;
   max-width: 52rem;
   margin-inline: auto;
-  scroll-margin-top: 2rem;
+  scroll-margin-top: 1.5rem;
 }
 
 .section-rule {
@@ -114,25 +114,17 @@ a {
 
 .mascot-note {
   display: inline-flex;
+  order: -1;
+  flex-direction: row-reverse;
   transition: opacity 150ms ease;
+}
+
+.mascot-note svg {
+  transform: scaleX(-1);
 }
 
 .mascot-intro:has(.mascot-roaming) .mascot-note {
   opacity: 0;
-}
-
-@media (min-width: 64rem) {
-  .mascot-note {
-    position: absolute;
-    top: 50%;
-    right: calc(100% + 0.2rem);
-    flex-direction: row-reverse;
-    transform: translateY(-50%);
-  }
-
-  .mascot-note svg {
-    transform: scaleX(-1);
-  }
 }
 
 .mascot-home {

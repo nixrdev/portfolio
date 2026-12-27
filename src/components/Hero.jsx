@@ -3,8 +3,8 @@ import myphoto from "../assets/myphoto.webp";
 import { FileText, MapPin } from "lucide-react";
 import { FaGithub, FaLinkedin, FaXTwitter } from "react-icons/fa6";
 import { SiPeerlist } from "react-icons/si";
-import { motion, AnimatePresence } from "framer-motion";
-import { useState } from "react";
+import { motion } from "framer-motion";
+import EmailLink from "./EmailLink";
 
 const ICONS = {
   Resume: FileText,
@@ -22,11 +22,21 @@ const ICON_COLORS = {
 };
 
 const Hero = ({ profileLinks }) => {
-  const [copied, setCopied] = useState(false);
-
   return (
     <div className="w-full space-y-7">
-      <header className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-4 gap-y-4 sm:gap-x-6 sm:gap-y-3">
+      <header className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-5 sm:gap-x-8">
+        <div className="min-w-0">
+          <h1 className="hero-gradient pb-[0.2em] font-hand text-[clamp(2.15rem,10vw,3rem)] font-normal leading-[1.15] tracking-[-0.025em] sm:text-7xl md:text-[5.25rem]">
+            Nishant Raj
+          </h1>
+          <p className="text-sm font-semibold text-paper/70">
+            Product engineer · Open-source contributor
+          </p>
+          <p className="mt-3 flex items-center gap-1.5 text-xs font-bold tracking-wide">
+            <MapPin className="h-3.5 w-3.5 shrink-0 text-red-500" aria-hidden="true" />
+            Based in 🇮🇳 India
+          </p>
+        </div>
         <img
           src={myphoto}
           alt="Nishant Raj"
@@ -35,17 +45,9 @@ const Hero = ({ profileLinks }) => {
           fetchPriority="high"
           loading="eager"
           decoding="async"
-          className="h-24 w-24 rounded-2xl border border-line/60 object-cover sm:row-span-2 sm:h-32 sm:w-32"
+          className="h-24 w-24 rounded-2xl border border-line/60 object-cover sm:h-36 sm:w-36"
         />
-        <div className="min-w-0 sm:self-end">
-          <h1 className="hero-gradient pb-[0.2em] font-hand text-[clamp(2.15rem,10vw,3rem)] font-normal leading-[1.15] tracking-[-0.025em] sm:text-7xl md:text-[5.25rem]">
-            Nishant Raj
-          </h1>
-          <p className="mt-2 text-sm font-semibold text-paper/70">
-            Product engineer · Open-source contributor
-          </p>
-        </div>
-        <p className="col-span-2 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm font-bold lowercase sm:col-span-1 sm:col-start-2 sm:self-start">
+        <p className="col-span-2 flex flex-wrap items-center gap-x-2 gap-y-2 text-sm font-bold lowercase min-[360px]:gap-x-4">
           {profileLinks?.map((item) => {
             const Icon = ICONS[item.label];
             const color = ICON_COLORS[item.label] || "currentColor";
@@ -78,7 +80,7 @@ const Hero = ({ profileLinks }) => {
         </p>
       </header>
 
-      <div className="space-y-4">
+      <div className="max-w-[76ch] space-y-4">
         <p>
           I work as a product engineer at a startup and take on independent
           projects for companies, with a focus on{" "}
@@ -92,64 +94,16 @@ const Hero = ({ profileLinks }) => {
           I love using and contributing to open-source projects. I also build
           personal projects and read widely about technology.
         </p>
-        <p className="flex items-center gap-1.5 text-xs font-bold tracking-wide">
-          <MapPin className="h-3.5 w-3.5 shrink-0 text-red-500" aria-hidden="true" />
-          Based in 🇮🇳 India
-        </p>
       </div>
 
-      <div id="contact" className="flex scroll-mt-16 flex-col items-start gap-x-3 gap-y-2 sm:flex-row sm:items-center">
+      <div className="flex flex-col items-start gap-x-3 gap-y-2 sm:flex-row sm:items-center">
         <p className="flex min-w-0 items-center gap-1 font-note text-2xl font-medium leading-none text-[var(--hero-gradient-via)] sm:order-last sm:text-3xl">
           <svg aria-hidden="true" className="h-7 w-10 shrink-0 -rotate-90 sm:rotate-0" viewBox="0 0 38 26" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
             <path d="M35 5C27 19 14 21 3 10M3 10l10 1M3 10l2 9" />
           </svg>
           <span className="-rotate-2">Have a project in mind? Let&apos;s talk.</span>
         </p>
-        <div className="relative inline-flex items-center gap-2">
-          <motion.a
-            href="https://mail.google.com/mail/?view=cm&fs=1&to=nraj02415@gmail.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={(e) => {
-              try {
-                e.preventDefault();
-                navigator.clipboard.writeText("nraj02415@gmail.com");
-                setCopied(true);
-                setTimeout(() => setCopied(false), 1400);
-                window.open("https://mail.google.com/mail/?view=cm&fs=1&to=nraj02415@gmail.com", "_blank", "noopener,noreferrer");
-              } catch {
-                window.location.href = "mailto:nraj02415@gmail.com";
-              }
-            }}
-            whileHover={{ scale: 1.04 }}
-            whileTap={{ scale: 0.96 }}
-            transition={{ type: "spring", stiffness: 500, damping: 18 }}
-            className="inline-flex items-center gap-1.5 font-black lowercase underline decoration-1 underline-offset-4"
-          >
-            nraj02415@gmail.com
-            <motion.span
-              animate={{ scale: copied ? 1.15 : 1 }}
-              transition={{ type: "spring", stiffness: 600, damping: 12 }}
-              className="text-[10px] opacity-60"
-              aria-hidden="true"
-            >
-              {copied ? "✓" : "↗"}
-            </motion.span>
-          </motion.a>
-          <AnimatePresence>
-            {copied && (
-              <motion.span
-                initial={{ opacity: 0, y: 6, scale: 0.9 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, y: 4, scale: 0.95 }}
-                transition={{ type: "spring", stiffness: 500, damping: 18 }}
-                className="rounded-full bg-paper px-2.5 py-1 text-[10px] font-black uppercase tracking-wide text-ink"
-              >
-                Copied
-              </motion.span>
-            )}
-          </AnimatePresence>
-        </div>
+        <EmailLink />
       </div>
     </div>
   );

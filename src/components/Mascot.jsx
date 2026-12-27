@@ -193,13 +193,13 @@ export default function Mascot() {
           </span>
         </span>
       </span>
-      <span aria-hidden="true" className="mascot-note pointer-events-none select-none items-center gap-1 whitespace-nowrap font-note text-2xl font-normal leading-none normal-case text-[var(--hero-gradient-via)] sm:text-3xl">
-        <svg className="h-6 w-8 shrink-0 sm:h-7 sm:w-10" viewBox="0 0 38 26" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+      <span aria-hidden="true" className="mascot-note pointer-events-none select-none items-center gap-1 whitespace-nowrap font-note text-2xl font-normal leading-none normal-case text-[var(--hero-gradient-via)]">
+        <svg className="h-6 w-8 shrink-0" viewBox="0 0 38 26" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
           <path d="M35 5C27 19 14 21 3 10M3 10l10 1M3 10l2 9" />
         </svg>
         <span className="-rotate-6 flex flex-col gap-0.5">
           <span>he&apos;s Tony</span>
-          <span className="text-2xl sm:text-3xl">he&apos;ll chase you</span>
+          <span>he&apos;ll chase you</span>
         </span>
       </span>
     </span>
