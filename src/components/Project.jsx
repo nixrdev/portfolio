@@ -19,7 +19,7 @@ export default function Project() {
           const detailsId = `project-details-${index}`;
 
           return (
-            <li key={project.name}>
+            <li key={project.name} id={project.id} className="scroll-mt-6">
               <article className="grid grid-cols-[1.75rem_minmax(0,1fr)] gap-3 sm:gap-5">
                 <span className="pt-0.5 font-mono text-[11px] font-semibold opacity-40" aria-hidden="true">
                   {String(index + 1).padStart(2, "0")}

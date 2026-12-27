@@ -33,7 +33,7 @@ He believes in bringing ideas to life with care, using whatever technology best 
 - Home / intro: https://dawgdevv.tech/
 - Experience: https://dawgdevv.tech/#experience
 - Projects: https://dawgdevv.tech/#projects
-- Open source: https://dawgdevv.tech/#opensource
+- Open source: https://jolly-almandine-45e.notion.site/Open-source-contributions-4436c94f900580559057f1cef159ebce
 - Machine-readable summary: https://dawgdevv.tech/llms.txt
 - XML sitemap: https://dawgdevv.tech/sitemap.xml
 - Robots policy: https://dawgdevv.tech/robots.txt

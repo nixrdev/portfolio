@@ -1,48 +1,53 @@
 export const EXPERIENCES = [
   {
-    "year": "Feb 2026 - Present",
-    "role": "Product Engineer",
-    "company": "Figmenta",
-    "location": "Milan, Italy (Remote)",
-    "description": "Built Cadence, a content automation platform, from idea to paying clients. Shaped product decisions and delivered features end to end.",
-    "highlights": [
-      "Built and optimized a resilient media processing worker, bringing image and short-form video readiness to under 20 seconds.",
-      "Shipped platform integrations for Instagram, YouTube, TikTok, and Google Calendar.",
-      "Earlier work included AI agents with 40% lower inference costs, support automation with 60% less manual resolution time, and production APIs serving 90+ fashion brands.",
-      "Promoted from SDE Intern to Product Engineer in 6 months (Aug 2026)."
-    ]
+    year: "Feb 2026 – Present",
+    role: "Product Engineer",
+    company: "Figmenta",
+    location: "Milan, Italy (remote)",
+    progression: "Joined as an SDE intern and earned a promotion to Product Engineer in August 2026.",
+    project: { name: "Cadence", href: "#project-cadence" },
+    description: "is the content automation platform I built from the first product decisions through launch. I owned the frontend, backend, and production infrastructure that paying clients use today.",
+    highlights: [
+      "Designed the content calendar, automated planning and scheduling, and integrated Google Calendar into the client workspace.",
+      "Built social publishing with the Instagram Graph API and the YouTube and TikTok APIs, including OAuth, media import, and per-workspace permissions.",
+      "Built the analytics dashboard clients use to track post performance, along with their inbox and AI workflows.",
+      "Designed the media job queues and built the workers that process uploads. Images and short videos are ready to publish in under 20 seconds on average.",
+    ],
+    earlierWork: [
+      "Reduced AI agent inference costs by 40%.",
+      "Automated support workflows, cutting manual resolution time by 60%.",
+      "Built production APIs serving more than 90 fashion brands.",
+    ],
   },
   {
-    "year": "Apr 2026 - Present",
-    "role": "Open Source Developer (SOC 2026)",
-    "company": "AOSSIE",
-    "location": "Canberra, Australian Capital Territory (Remote)",
-    "description": "Contributing to open-source projects under AOSSIE during Spring of Code 2026.",
-    "highlights": [
-      "Won gold for contributions, earning a $1,500 bounty."
-    ]
+    year: "Apr 2026 – Present",
+    role: "Open Source Developer",
+    company: "AOSSIE",
+    location: "Canberra, Australia (remote)",
+    description: "Won gold and earned a $1,500 bounty for open-source contributions during Spring of Code 2026.",
   },
   {
-    year: "July 2025 - Present",
-    role: "Full Stack Developer (Internship)",
+    year: "July 2025 – Present",
+    role: "Full Stack Developer Intern",
     company: "Bitwrap Technologies",
-    location: "Ambala Haryana, India",
-    description: `Developing and integrating end-to-end features for business use cases, driving both frontend and backend development and Ensuring system performance and security through adherence to best practices and robust architectural design.`,
+    location: "Ambala, Haryana, India",
+    description: "Build and integrate features across the frontend and backend for business applications.",
   },
-  ];
+];
 
 export const PROJECTS = [
   {
+    id: "project-cadence",
     name: "Cadence",
     description:
-      "Content automation platform for social publishing, scheduling, analytics, inbox, and AI agent workflows.",
+      "I built Cadence from idea to launch. Clients use its calendar to plan campaigns, automate scheduling, publish across channels, and see how their posts perform in the analytics dashboard.",
     longDescription:
-      "A content automation platform with optimized media upload and publishing for social assets, bringing average image and short-form video readiness to under 20 seconds while reducing Cloudflare R2 storage costs by 25%. Built a reliable FFmpeg and Inngest worker with Cloudflare R2 multipart uploads, retries, leases, heartbeats, and per-workspace concurrency controls for large media processing. Owns platform integrations end to end across Instagram Graph API, YouTube, TikTok, Google Calendar, OAuth, scoped permissions, workspace-aware tools, and media import.",
+      "I built the planning automation and Google Calendar integration, then connected the publishing workflow to the Instagram Graph API, YouTube, and TikTok using OAuth and workspace permissions. Behind the dashboard, I designed the media processing queues. Large files upload to Cloudflare R2 in parts, and Inngest dispatches FFmpeg jobs with retries, leases, heartbeats, and per-workspace concurrency limits.",
     technologies: ["FFmpeg", "Inngest", "Cloudflare R2", "TypeScript", "Node.js", "Instagram Graph API", "YouTube API", "TikTok API", "OAuth"],
     features: [
       "Sub-20s media readiness for images and short-form video",
       "Resilient FFmpeg + Inngest worker with retries and leases",
-      "27% Cloudflare R2 storage cost reduction",
+      "Reduced Cloudflare R2 storage costs",
       "End-to-end integrations: Instagram, YouTube, TikTok, Calendar",
     ],
     liveLink: "https://app.cadence.figmenta.site",
@@ -134,18 +139,5 @@ export const PROJECTS = [
     liveLink: "https://dtix.vercel.app/",
     githubLink: "https://github.com/nixrdev/dtix",
     videoLink: "",
-  },
-];
-
-export const OPENSOURCE = [
-  {
-    org: "OpenSSF",
-    project: "gittuf",
-    description: "gittuf is a platform-agnostic Git security system",
-    links: [
-      "https://github.com/gittuf/gittuf/pull/1305#event-25185296641",
-      "https://github.com/gittuf/gittuf/pull/1317#event-25079047386",
-      "https://github.com/gittuf/gittuf/pull/1294#event-24853947514"
-    ],
   },
 ];

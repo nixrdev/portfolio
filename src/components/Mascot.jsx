@@ -113,7 +113,7 @@ export default function Mascot() {
             y: position.y + deltaY * step / distance,
           },
           startedAt: now,
-          duration: 360 + 200 * step / MAX_HOP_DISTANCE,
+          duration: 324 + 180 * step / MAX_HOP_DISTANCE,
           height: Math.min(16, Math.max(4, step / 12)),
           lean: 5 * deltaX / distance,
         };

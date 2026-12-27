@@ -25,18 +25,16 @@ const Hero = ({ profileLinks }) => {
   return (
     <div className="w-full space-y-6">
       <header className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-4 gap-y-4 sm:gap-x-6">
-        <div className="-rotate-3 rounded-md border border-[#d1bb9f] bg-[#f2e2cb] p-1.5 pb-2.5 shadow-sm sm:p-2 sm:pb-3.5">
-          <img
-            src={myphoto}
-            alt="Nishant Raj"
-            width={240}
-            height={240}
-            fetchPriority="high"
-            loading="eager"
-            decoding="async"
-            className="h-24 w-24 rounded-sm object-cover sm:h-36 sm:w-36"
-          />
-        </div>
+        <img
+          src={myphoto}
+          alt="Nishant Raj"
+          width={240}
+          height={240}
+          fetchPriority="high"
+          loading="eager"
+          decoding="async"
+          className="size-20 rounded-lg border border-[#d9d4cb] object-cover sm:size-28"
+        />
         <div className="min-w-0">
           <h1 className="hero-gradient -mb-[0.08em] pb-[0.2em] font-hand text-[clamp(2.15rem,10vw,3rem)] font-normal leading-[1.15] tracking-[-0.025em] sm:text-7xl md:text-[5.25rem]">
             Nishant Raj
